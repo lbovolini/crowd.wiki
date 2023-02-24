@@ -35,4 +35,26 @@ java -jar crowd-client-0.0.1-SNAPSHOT-jar-with-dependencies.jar
 ```
 
 ## with remote class/native library loading
-TODO
+1. you must install a web-server like lighttpd for provide remote access to class files and native libraries.
+
+2. put app jar file crowd-example-hello-0.0.1-SNAPSHOT.jar inside server directory (/srv/http/hello) 
+
+
+3. find your local ip address with following command
+
+```
+ip addr
+```
+
+4. replace ip with yours in following command
+
+```
+java -Dport=8006 -Dcodebase.root=/srv/http/hello -Dcodebase.url="http://192.168.0.139/hello/" -jar crowd-example-hello-master-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+```
+
+5. open a new terminal and run client
+
+```sh
+java -jar crowd-client-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+
+```
